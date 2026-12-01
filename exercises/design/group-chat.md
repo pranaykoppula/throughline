@@ -77,6 +77,19 @@ Instead of storing each message once per conversation, the fan-out writes a copy
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **The ratio furthest from one.** A million phones polling every three seconds make more than 300,000 requests a second, mostly empty, against a morning peak of about 25,000 new messages a second: over twelve checks per message before fan-out. That says *keep connections open and push only when there is something to send* ([finding the design](../../design/finding-the-design.md)).
+- **The sentence that can't bend.** Messages must appear in the same order for everyone in a group. One owner per conversation must hand out the next sequence number; sender clocks cannot decide a shared order.
+- **The slow thing someone waits for.** Delivery to about 30 members turns 25,000 new messages a second into roughly 700,000 deliveries, and phone notifications depend on outside platforms. Store the message first, then put fan-out and notifications on a queue so the sender does not wait for every recipient.
+- **What's allowed to be rough.** A disconnected phone may catch up later, and a large group can show how many people have read rather than every person's receipt. Sequence positions make both forms cheap: sync after the last number held, and store one read position per member.
+
+**File it as:** *mostly empty polling* means a long-lived pushed connection; *everyone needs one order* means one sequencer per stream; *one write fans out to many slow destinations* means store once and deliver through a queue.
+
+</details>
+
 ## What breaks at ten times the size
 
 - **The announcement group.** A message to every parent in a large school district is read by tens of thousands of people in the same minute; cache it, and send pointers, not copies.
@@ -93,6 +106,6 @@ Instead of storing each message once per conversation, the fan-out writes a copy
 
 ## Related
 
-- The other case in this category: a document several people edit at once (coming in a later batch).
+- The other case in this category: [two cursors, one sentence](shared-document.md), a document several people edit at once.
 - Design pages: [time and ordering](../../design/time-and-ordering.md), [load balancing](../../design/load-balancing.md), [asynchronous work and message queues](../../design/async-work.md), [idempotency](../../design/idempotency.md), [rate limiting](../../design/rate-limiting.md).
 - Other pages: [partitioning](../../data/partitioning.md), [append-only logs](../../dsa/append-only-logs.md), [queues](../../dsa/queues.md).

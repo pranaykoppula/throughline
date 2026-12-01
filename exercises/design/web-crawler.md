@@ -77,6 +77,19 @@ Crawl in rounds: a batch job takes the list of known URLs, decides which to fetc
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **The ratio furthest from one.** A billion pages a month is about 400 fetches a second, but any one site permits only about one a second. Keeping 400 fetches a second going therefore needs at least 400 sites in progress, and in practice thousands. Aggregate throughput far above each owner's limit says *keep a separate line per owner and schedule across them* ([finding the design](../../design/finding-the-design.md)).
+- **The sentence that can't bend.** "Never fetch the same site too fast." More workers cannot raise that site's rate, so one owner must hold each site's queue and next permitted fetch time. Partitioning by site makes the rule local.
+- **The slow thing someone waits for.** A slow or dead site can occupy a fetcher for its whole timeout. Short time limits, delayed retries and moving to another site's queue stop one stranger's server setting the crawler's pace.
+- **What's allowed to be rough.** A wrong "seen before" answer occasionally skips one page until next month's crawl. That makes a compact Bloom filter a better fit than tens of billions of exact database lookups.
+
+**File it as:** *large total throughput under a small per-owner limit* means one queue per owner and a scheduler across them; *a rare false positive only delays work* means approximate membership instead of an exact lookup.
+
+</details>
+
 ## What breaks at ten times the size
 
 - **Ten billion pages.** The Bloom filters and frontiers grow tenfold; more machines, partitioned by site, handle it, but the biggest sites need their own machines.

@@ -77,6 +77,20 @@ Instead of matching each request as it arrives, collect the requests and availab
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **The ratio furthest from one.** Three hundred thousand drivers reporting every four seconds is 75,000 position updates a second, against at most 5,000 ride requests: fifteen updates for each match request. The large stream expires within seconds, so it belongs in a disposable in-memory index, not in the durable store used by the smaller, valuable stream ([finding the design](../../design/finding-the-design.md)).
+- **The words "nearby" and "in a few cities".** "Nearby" turns a distance search into cells and their neighbours. A peak concentrated in a few cities says those cells must also be the unit of ownership, so busy places can receive more machines than quiet ones.
+- **The sentence that can't bend.** "Never give one driver two riders at once, and never send two drivers to one rider." Reading "available" and later writing "busy" leaves a gap. One owner must conditionally move each driver from available to offered; the rider's assignment needs the same single-claim shape.
+- **The slow thing someone waits for.** A driver has fifteen seconds to answer and may never answer. An offer therefore needs an expiry; the rider must move on without waiting for a lost phone.
+- **What's allowed to be rough.** Positions need only be fresh within a few seconds. Keeping the latest in memory and rebuilding it from the next phone update is enough; only a sample needs durable history.
+
+**File it as:** *"near me"* means cells and their neighbours; *fast-changing state that soon becomes worthless* means keep only the latest in memory; *one resource may be claimed once* means one conditional state transition at one owner.
+
+</details>
+
 ## What breaks at ten times the size
 
 - **One giant event.** A stadium emptying puts thousands of requests in a handful of cells; split hot areas into smaller ones on their own machines, and queue riders fairly rather than all at once ([rate limiting](../../design/rate-limiting.md)).

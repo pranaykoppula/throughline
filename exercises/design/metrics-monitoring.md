@@ -77,6 +77,19 @@ Instead of numbers, services send an event for every request, with its duration 
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **The ratio furthest from one.** A million points a second becomes about 30 trillion rows a year. Once data is old, replacing ten-second points with hourly summaries combines 360 points into one. Those numbers say *append and compress by series while data is hot, then roll it up as it ages* ([finding the design](../../design/finding-the-design.md)).
+- **The sentence that can't bend.** Monitoring must keep working when the systems it watches are failing. Sharing their machines or network path violates that requirement before any storage design matters, so the monitor needs a separate fate and a simpler monitor of its own.
+- **The slow thing someone waits for.** An engineer waiting a few seconds for a year-long chart cannot scan every ten-second point. Store minute and hourly summaries before the query arrives; evaluate alerts continuously from the newest stream rather than repeatedly scanning storage.
+- **What's allowed to be rough.** Old history does not need ten-second detail, and a percentile may be estimated within known bucket boundaries. That permits roll-ups and mergeable histograms instead of retaining every raw duration for every chart.
+
+**File it as:** *an append-only flood read by time range* means store compressed series; *old detail is dispensable* means reduce resolution with age; *a percentile must combine across sources* means merge histograms, not averages.
+
+</details>
+
 ## What breaks at ten times the size
 
 - **Too many series.** Adding a label like a customer ID or a request ID turns one series into millions; limit labels to things with few values.

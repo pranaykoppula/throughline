@@ -239,6 +239,20 @@ impl Solution {
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **What the size said.** Either string can be about 100,000 characters long. Trying every start and walking right again can take ten billion steps, so the two ends of the answer have to move without starting over ([finding the idea](../../dsa/finding-the-idea.md)).
+- **The clue in the wording.** "Shortest run of consecutive characters" suggests fixing one end and moving the other. Once a run contains the signature, extending it cannot make it invalid; once it is valid, the useful move is to shrink it.
+- **The waste in the slow answer.** After finding a valid run from one starting point, the slow answer throws its right edge away and rescans the same characters from the next start. It also recounts the signature for windows that differ by one character.
+- **What you'd need to know.** Keep the right edge where it is, move both edges only forwards, and update the counts when one character enters or leaves. To avoid comparing every count after every move, keep one number for how many required characters, repeats included, are still missing.
+- **By hand.** In `ADOBECODEBANC`, once `ADOBEC` has A, B and C, there is no reason to move the right edge while A can be dropped from the left. When dropping it breaks the window, the right edge carries on from where it was.
+
+**File it as:** the shortest valid contiguous run, where adding items cannot break validity, so grow and shrink one window while updating its summary.
+
+</details>
+
 ## Where people slip
 
 - **Treating the signature as a set.** `aa` needs two a's; the counts, not just presence, must be met.

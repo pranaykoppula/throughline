@@ -77,6 +77,19 @@ Store only the original and one standard version. Produce other qualities the fi
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **The ratio furthest from one.** About 20,000 hours arrive each month, roughly 700 a day, while 2 million hours are watched each day: around 3,000 watched hours for every uploaded hour. Uploaded once and read thousands of times says *do the preparation once, then put copies close to readers* ([finding the design](../../design/finding-the-design.md)).
+- **The large, unreliable transfer.** A lecture may be three hours long and the teacher's connection may fail near the end. Dividing it into independently confirmed, repeatable chunks makes a failure cost one chunk rather than the whole upload.
+- **The slow thing someone waits for.** Encoding several qualities may take up to the half-hour watchability limit, but playback must start within two seconds. Encoding cannot sit inside either the upload or playback request; it needs queued workers and a completion state.
+- **What's allowed to be rough.** Picture quality may soften when the connection weakens, but playback should not stall. Short segments at several qualities let the next segment trade sharpness for timely arrival.
+
+**File it as:** *one write followed by thousands of reads* means prepare once and cache near readers; *a large transfer over an unreliable link* means resumable chunks; *work takes longer than the request may wait* means a queue and workers.
+
+</details>
+
 ## What breaks at ten times the size
 
 - **Delivery cost.** At 18 petabytes a day, the CDN bill dominates everything; negotiate it, or place caching servers inside large internet providers' networks.

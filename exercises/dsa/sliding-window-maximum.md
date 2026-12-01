@@ -227,6 +227,20 @@ impl Solution {
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **What the size said.** There can be 100,000 readings, and *k* can be just as large. Rescanning each window can therefore take ten billion comparisons, so each reading can only be handled a constant number of times ([finding the idea](../../dsa/finding-the-idea.md)).
+- **The clue in the wording.** The window moves one place at a time: one reading enters, one eventually leaves, and the maximum is asked again. This is a queue-shaped update, but only candidates for the maximum need to remain.
+- **The waste in the slow answer.** Neighbouring windows rescan almost all the same readings. More importantly, they keep reconsidering an older small reading even after a newer larger one has arrived, though the older one will leave first and can never win again.
+- **What you'd need to know.** Keep only readings that could still become the maximum. When a new reading arrives, discard every no-larger reading from the back; their future has ended. The survivors decrease in value from front to back, so the front is the maximum, and positions tell you when it leaves the window.
+- **By hand.** In `1 3 -1 -3 5 3 6 7`, the 3 makes the earlier 1 irrelevant immediately. Later, 5 makes both −3 and −1 irrelevant. What remains is exactly the decreasing queue of possible maxima.
+
+**File it as:** a rolling maximum where a newer larger item outlives an older smaller one, so keep only undominated candidates in a decreasing deque.
+
+</details>
+
 ## Where people slip
 
 - **Storing values instead of positions.** Then there's no way to tell whether the front has left the window, especially when the same value appears more than once.

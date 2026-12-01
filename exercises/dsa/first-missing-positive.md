@@ -198,6 +198,20 @@ impl Solution {
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **What the size said.** Up to 100,000 numbers makes sorting fast enough in practice, but the problem explicitly asks for linear time and fixed extra memory. That rules out both natural answers and says the missing trick must reuse the list itself ([finding the idea](../../dsa/finding-the-idea.md)).
+- **The clue in the wording.** You need the first missing positive, not the order of every value. With *n* slots, only 1 through *n* can affect whether the answer is at most *n*; everything else is junk.
+- **The waste in the slow answer.** The hash-set answer builds a second place to record whether each useful number exists. The sorting answer spends time ordering values when you only need one presence bit for each of 1 through *n*.
+- **What you'd need to know.** You need to ask "is *v* present?" for each useful *v*, but the list already has one slot per possible useful value. Let slot *v* − 1 be the record for *v*, and move each useful value there. Then the first slot whose value does not match its position is the answer.
+- **By hand.** On `3 4 −1 1`, putting 3 in the third slot brings −1 out; putting 4 in the fourth brings 1 out; putting 1 in the first leaves the second slot unmatched. The rearrangement makes the missing 2 visible.
+
+**File it as:** a dense range of keys and no room for a table, so use the input's positions as the table.
+
+</details>
+
 ## Where people slip
 
 - **Looping forever on duplicates.** Check the destination slot's value, not just whether the current number is in range.

@@ -217,6 +217,20 @@ impl Solution {
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **What the size said.** Up to 300 balloons rules out trying orders or subsets, but it allows a cubic table: a few million choices across all stretches ([finding the idea](../../dsa/finding-the-idea.md)).
+- **The clue in the wording.** A burst earns from the nearest balloons still standing. The value of a move depends on what has already disappeared, so a reusable smaller question needs fixed standing neighbours.
+- **The waste in the slow answer.** Trying every order repeatedly solves the same stretch, but choosing the first balloon does not expose it: the two remaining sides immediately become neighbours and keep affecting each other.
+- **Change the question.** Ask which balloon in a stretch bursts last. Until that moment it separates the two sides, so they cannot affect each other; when it bursts, its neighbours are the fixed ends of the stretch. Now each choice leads to two independent, reusable questions.
+- **By hand.** In `3 1 5 8`, choose 5 as the last balloon between standing neighbours 3 and 8. Everything between 3 and 5 can be settled without seeing 8, and everything between 5 and 8 without seeing 3. Choosing 5 first would not have that property.
+
+**File it as:** choosing what happens first leaves the parts entangled, so choose what happens last and make the boundaries fixed.
+
+</details>
+
 ## Where people slip
 
 - **Choosing the first balloon to burst.** The two sides then share neighbours, and the answers can't be reused.

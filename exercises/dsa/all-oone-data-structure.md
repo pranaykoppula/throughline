@@ -482,6 +482,20 @@ impl AllOne {
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **What the size said.** LeetCode allows up to 50,000 calls, but the decisive limit is in the contract: every update and both end queries must be constant time on average. Sorting, heaps and scans are ruled out directly ([finding the idea](../../dsa/finding-the-idea.md)).
+- **The clue in the wording.** Counts change only by one, and the questions ask only for the two ends. A key never needs to jump to an arbitrary place in count order; it can only move to the group immediately above or below.
+- **The waste in the slow answer.** A hash table throws away the order and rescans to recover it. A sorted tree or heap maintains more global order than each update needs, paying logarithmic work even though the destination count is known.
+- **What you'd need to know.** You'd need to find a key's current count group, reach the neighbouring count group, and read the first and last non-empty groups. A hash table answers the first; a doubly linked list of occupied count buckets answers the rest. Empty buckets can be removed because no operation needs to cross a gap one count at a time.
+- **By hand.** If the occupied counts are 1, 4 and 7, incrementing a key in 4 either moves it into an adjacent bucket for 5 or creates that bucket beside 4. It does not need to search past 7 or create buckets for 2, 3 and 6.
+
+**File it as:** ordered values change by one and only the ends matter, so link the occupied value groups and move items only to neighbours.
+
+</details>
+
 ## Where people slip
 
 - **Keeping a bucket for every count from 1 up.** Only counts that some key holds get a bucket, or the list grows with the largest count instead of the number of keys.

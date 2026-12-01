@@ -78,6 +78,19 @@ For formats the company understands, such as documents and spreadsheets, sync th
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **The ratio furthest from one.** The page's example sends a two-gigabyte file for a one-megabyte change, about two thousand bytes moved for every byte changed. That waste says *name smaller pieces by their contents and move only the pieces the other side lacks* ([finding the design](../../design/finding-the-design.md)).
+- **The sentence that can't bend.** "Conflicting edits are never silently lost." Devices may edit independently for days, so there may be no single winner. Versions must remember their parents; two descendants of the same parent are a conflict to preserve and show, not a timestamp contest to hide.
+- **The slow thing someone waits for.** Re-uploading two gigabytes over a mobile connection makes a small save wait for the whole file. Blocks make the delay proportional to the change, and independently repeatable transfers make a broken connection repeat only missing work.
+- **Why clocks cannot decide.** Laptop clocks disagree, and offline edits have no shared order. Parentage can say that one version follows another, or that neither does; wall-clock time cannot.
+
+**File it as:** *small changes to large objects* means blocks named by content; *copies can change while apart* means record parentage and preserve concurrent versions; *retries should not repeat finished bytes* means independently repeatable chunks.
+
+</details>
+
 ## What breaks at ten times the size
 
 - **Metadata.** Ten times the files means ten times the journal entries and block lists; partition metadata by user or by shared folder, and keep each partition's operations ordered ([partitioning](../../data/partitioning.md)).

@@ -267,6 +267,20 @@ impl Solution {
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **What the size said.** The two lists together have only about 2,000 values, so size alone does not force anything clever: merging would pass comfortably. The explicit logarithmic time requirement is the real message. Each step must rule out a fixed fraction of the remaining choices ([finding the idea](../../dsa/finding-the-idea.md)).
+- **The clue in the wording.** Both lists are sorted, and the answer is the point that divides their combined order in half. Rather than search for a value, choose how many values the left half takes from one list; the count taken from the other is then fixed.
+- **The waste in the slow answer.** Merging discovers the order of every value before the middle, though the median only needs the four values around one boundary. Most of those network reads settle comparisons that cannot affect the answer.
+- **What you'd need to know.** For a proposed split, you only need to know whether the largest value on either left side crosses the smallest value on the other right side. If the first list's left value is too large, take fewer from it; if the second's is too large, take more. That direction lets binary search discard half the possible splits.
+- **By hand.** For `1 2` and `3 4`, taking one value from each puts 3 on the left of 2, so the first list must contribute more. Taking both gives the boundary 2 | 3, and the two middle values are exposed.
+
+**File it as:** two sorted inputs and a required rank, so binary-search how many items the partition takes from one input.
+
+</details>
+
 ## Where people slip
 
 - **Searching the longer list.** Then *j* can go negative or past the end of the shorter list.

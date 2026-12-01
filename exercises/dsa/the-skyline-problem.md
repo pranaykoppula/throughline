@@ -285,6 +285,20 @@ impl Solution {
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **What the size said.** Up to 10,000 buildings gives up to 20,000 edges. Checking every building at every edge is about 200 million checks, already beyond the rough one-second budget, so each edge needs to update earlier work rather than scan again ([finding the idea](../../dsa/finding-the-idea.md)).
+- **The clue in the wording.** The outline changes only where a building starts or ends. Between two neighbouring edges, the answer is simply the tallest building that has started and not ended.
+- **The waste in the slow answer.** Consecutive edges ask almost the same question, but the slow answer rebuilds the set of standing buildings and finds its maximum from scratch. Usually only a few buildings changed.
+- **What you'd need to know.** As the sweep reaches an edge, add buildings that have begun and ask for the tallest one still standing. A max-heap keeps that value on top. Removing an ended building from the middle would be awkward, but it cannot affect the outline until it reaches the top, so its right edge lets you discard it lazily then.
+- **By hand.** At x = 7 in the example, the height-15 building ends. The height-12 building was already waiting beneath it, so the outline falls straight to 12 without reconsidering every rectangle.
+
+**File it as:** events change an active set and only its current maximum matters, so sweep the events with a heap and remove stale items lazily.
+
+</details>
+
 ## Where people slip
 
 - **Treating the right edge as inside the building.** At `x = right`, the building has ended; pop when `right ≤ x`.
