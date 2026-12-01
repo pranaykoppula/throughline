@@ -191,6 +191,20 @@ impl Solution {
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **What the size said.** Up to 20,000 children makes repeated sweeps quadratic in the long falling case. A fixed number of passes is the natural target ([finding the idea](../../dsa/finding-the-idea.md)).
+- **The clue in the wording.** Every rule is local and points in one of two directions: more than the left neighbour, or more than the right. The minimum must satisfy both directional lower bounds.
+- **The waste in the slow answer.** Repeated repair sweeps carry information only one place along a falling run each time. A single left-to-right pass carries one direction efficiently but has no information from the right yet.
+- **What you'd need to know.** For each child, you'd want the least count forced by the rising run from the left and the least forced by the rising run from the right. One pass computes each set of bounds. Taking the larger satisfies both, and only raising values means the second pass cannot undo the first.
+- **By hand.** On `1 0 2`, a pass from the left gives `1 1 2`; a pass from the right requires `2 1 1`. Taking the larger at each place gives `2 1 2`, with no guess about the whole arrangement.
+
+**File it as:** local minimum requirements arrive from both directions, so compute each direction separately and take the stronger bound.
+
+</details>
+
 ## Where people slip
 
 - **One pass only.** Falling runs need the second pass from the right.

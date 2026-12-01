@@ -293,6 +293,20 @@ impl WordFilter {
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **What the size said.** There can be 10,000 words and 10,000 queries, so scanning the catalogue makes about a hundred million word checks before comparing characters. But each word is at most seven letters, which makes substantial work per word during construction affordable ([finding the idea](../../dsa/finding-the-idea.md)).
+- **The clue in the wording.** The frequent operation asks for a prefix and a suffix, while a trie answers one prefix question cheaply. The short fixed word length invites spending extra space to turn the pair into one prefix.
+- **The waste in the slow answer.** A scan tests the same starts and ends on every query. Two tries avoid that, but then repeatedly build and intersect large sets of matching indices, moving the expensive work rather than removing it.
+- **What you'd need to know.** You'd want one lookup to reach exactly the words satisfying both conditions, with the largest index already stored there. Writing each suffix before a separator and then the whole word makes `suffix{prefix` one trie path. Inserting all suffixes costs only quadratic work in a length capped at seven.
+- **By hand.** For `apple`, write `le{apple`. The query "starts with `a`, ends with `le`" becomes the prefix `le{a`; the two conditions have become one walk.
+
+**File it as:** two short string conditions must be answered together, so encode their pair as one prefix and index it.
+
+</details>
+
 ## Where people slip
 
 - **Forgetting the empty suffix and the whole word.** Insert a key for every suffix from the whole word down to nothing, or queries whose suffix is the whole word fail.

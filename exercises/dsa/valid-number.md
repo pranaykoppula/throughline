@@ -313,6 +313,20 @@ impl Solution {
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **What the size said.** The string is at most about 20 characters, so size says almost nothing; even clumsy checking is fast enough. The hard part is making every rule visible and consistent, not saving steps ([finding the idea](../../dsa/finding-the-idea.md)).
+- **The clue in the wording.** "Decide whether it is valid under these rules" asks what may come next after each prefix. The future depends on a small fact about the past: whether you are before the number, around the dot, or inside the exponent.
+- **The waste in the slow answer.** A pile of flags represents combinations that can never occur, then makes every branch reconstruct which combinations are legal. Each new exception repeats reasoning already hidden in the other conditions.
+- **What you'd need to know.** Name each genuinely different situation the reader can be in, group characters by how the rules treat them, and write the one legal next situation for every pair. Then validation is one table lookup per character, and the states where the text may end are explicit.
+- **By hand.** Trace `+6e-1`: start, sign, digits, exponent, exponent sign, exponent digits. Tracing `1e` stops in the exponent state, which is visibly not a complete number.
+
+**File it as:** validity depends on a small summary of the prefix, so name the states and make every next move explicit.
+
+</details>
+
 ## Where people slip
 
 - **Accepting a lone dot or a lone sign.** `.`, `+` and `+.` contain no digits. The states for "a dot with no digits yet" and "a sign" must not be places to stop.

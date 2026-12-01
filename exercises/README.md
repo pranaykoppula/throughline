@@ -12,6 +12,8 @@ The algorithm exercises work like this; the design cases are similar, with desig
 
 Every exercise starts with a situation, because a problem is easier to think about when you know why anyone needs it solved. Then it says which question the problem is really asking, shows the answer most people reach for first and why it fails, and gives three hints, each hidden until you open it. The solution is hidden too: the idea in prose first, then code in Python, C++, Java, Go and Rust. On the published site the code is in tabs, and the site remembers your language. On GitHub each language is a section you can open.
 
+After the solution comes one more hidden section, *How you could have found it*. It retraces the path to the idea: what the size of the input allowed, the clue in the wording, the waste in the slow answer, and what you'd need to know to remove it. It ends with one line to file the problem under, a clue and a move, because the clue is what you'll meet next time, not the problem. The guides behind it are [how was I supposed to think of that?](../dsa/finding-the-idea.md) and, for designs, [its counterpart](../design/finding-the-design.md).
+
 Try it before you open anything. Then open one hint at a time.
 
 The problems belong to LeetCode, and each exercise links to the original. The situations, hints, explanations and code here are ours. Every solution is tested in all five languages, in CI, against the tests in its folder.

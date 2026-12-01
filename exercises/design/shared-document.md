@@ -76,6 +76,19 @@ Each character gets a permanent identity, such as the editor's ID and a counter,
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **The copies that must merge.** Two editors can each make a valid change against a different version, and an offline copy can keep changing for hours. There is no useful traffic ratio hiding that fact. The design has to carry enough context to transform edits against unseen changes, or give text elements stable identities so copies merge regardless of arrival order ([finding the design](../../design/finding-the-design.md)).
+- **The sentence that can't bend.** Concurrent edits are never lost, and everyone ends with the same document. Last-write-wins is ruled out immediately; either one owner orders and transforms every edit, or the edit representation itself has deterministic merge rules.
+- **The slow thing someone waits for.** Typing must appear within a quarter of a second. A round trip cannot sit between a key press and the screen, so apply the edit locally first and reconcile it when remote edits arrive.
+- **What's allowed to be rough.** Cursors and presence may be sent less often and never stored. They help people coordinate now, but unlike edits and history they do not have to survive or merge.
+
+**File it as:** *several copies change apart* means design the merge before the storage; *changes must never disappear* means keep operations, not just the latest value; *interaction is faster than agreement* means apply locally and reconcile later.
+
+</details>
+
 ## What breaks at ten times the size
 
 - **Fifty editors on one document.** One owner process per document becomes a hot spot; split very large documents into sections that are owned separately.

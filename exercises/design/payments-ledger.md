@@ -76,6 +76,19 @@ Every payment event (requested, succeeded, refunded, disputed, paid out) is writ
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **The ratio furthest from one.** Fewer than one payment a second on average becomes 200 at the peak, over two hundred to one. But even 10 million entries a month is only about 25 gigabytes a year. Those numbers say the burst fits in one ordinary relational database; scale does not justify splitting the exact record across services ([finding the design](../../design/finding-the-design.md)).
+- **The sentence that can't bend.** Never lose a payment or count one twice, and explain every balance entry by entry. Make ledger entries append-only, write every movement as entries that sum to zero, and update entries and cached balances in one database transaction.
+- **The slow thing someone waits for.** The card provider and bank are slow, and a timeout does not reveal whether money moved. Give every request an idempotency key, record its state before calling, and let a later worker ask again or continue the saga.
+- **What can be derived.** A balance is the sum of its entries. Keep it as a cache for quick reads, but never let it become the record: if it disagrees or is lost, rebuild it from the ledger.
+
+**File it as:** *money must be explained* means an append-only double-entry record; *a timeout may hide success* means retry with the same key and recorded state; *a value is derivable from history* means cache it, but keep history authoritative.
+
+</details>
+
 ## What breaks at ten times the size
 
 - **Hot accounts.** At 2,000 payments a second, every one updating the platform's single fee account serialises on one row. Split it into several sub-accounts chosen at random and sum them for reports, or don't keep a cached balance for it at all.
@@ -92,6 +105,6 @@ Every payment event (requested, succeeded, refunded, disputed, paid out) is writ
 
 ## Related
 
-- The other case in this category: a flash ticket sale that must never oversell (coming in a later batch).
+- The other case in this category: [ten o'clock on Friday](flash-ticket-sale.md), a flash ticket sale that must never oversell.
 - Design pages: [idempotency](../../design/idempotency.md), [sagas](../../design/sagas.md), [timeouts and circuit breakers](../../design/timeouts.md), [back-of-the-envelope estimates](../../design/estimates.md).
 - Other pages: [append-only logs](../../dsa/append-only-logs.md), [state machines](../../dsa/state-machines.md), [floating point](../../math/floating-point.md), [consistency](../../data/consistency.md).

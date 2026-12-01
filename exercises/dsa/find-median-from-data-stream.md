@@ -262,6 +262,20 @@ impl MedianFinder {
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **What the size said.** LeetCode allows about 50,000 calls. Sorting everything after each addition, or shifting a sorted array on each insertion, can build towards billions of operations. The work per addition needs to be logarithmic or better ([finding the idea](../../dsa/finding-the-idea.md)).
+- **The clue in the wording.** "As numbers arrive" says the old work should survive each update. "Median" says the only values you need immediately are the largest one below the middle and the smallest one above it.
+- **The waste in the slow answer.** Sorting repeatedly restores an order that the previous query had already found. Keeping a fully sorted array preserves far more order than the next median needs, then pays to shift values that the query will never inspect.
+- **What you'd need to know.** Keep the values in two halves, and make the two values beside the split cheap to read. A max-heap exposes the largest of the lower half; a min-heap exposes the smallest of the upper half. Moving a top value between them keeps their sizes balanced as new values arrive.
+- **By hand.** After 1 and 2, the two middle values sit on opposite sides of the split. When 3 arrives, only 2 has to cross the boundary; 1 and 3 never need ordering work relative to anything else.
+
+**File it as:** a changing collection queried at its middle, so keep two balanced heaps with their tops touching the split.
+
+</details>
+
 ## Where people slip
 
 - **Inserting into the "obvious" half.** Comparing the new value with the current median and choosing a heap works, but it's easy to get the ties and the empty case wrong. Passing every value through both heaps avoids that.

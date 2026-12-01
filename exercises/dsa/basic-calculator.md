@@ -264,6 +264,20 @@ impl Solution {
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **What the size said.** The expression can be about 300,000 characters long. Repeatedly finding and replacing inner brackets can rescan a deeply nested expression once per level, far beyond the budget. Each character needs to be consumed once ([finding the idea](../../dsa/finding-the-idea.md)).
+- **The clue in the wording.** Brackets may nest to any depth. Every closing bracket resumes the most recently paused outer calculation, which is the last-in, first-out shape of a stack.
+- **The waste in the slow answer.** Text replacement repeatedly searches characters whose meaning is already known, rebuilds the expression, and then has to parse its own negative results. The useful state at an opening bracket is much smaller than the text outside it.
+- **What you'd need to know.** Without brackets, a running total, current sign and current number are enough. When a bracket opens, save only the outside total and the sign applying to the bracket; start a fresh sum inside. When it closes, restore that pair and fold the inner result into it.
+- **By hand.** In `1200 - (350 + 80)`, once the bracket opens, the only facts needed from outside are 1200 and the minus sign. Everything else can be worked out locally and then folded back.
+
+**File it as:** nested text that resumes the most recently paused context, so save the minimal context on a stack and parse once.
+
+</details>
+
 ## Where people slip
 
 - **Forgetting the last number.** The loop only adds a number when the next operator or bracket arrives; the one at the very end needs adding after the loop.

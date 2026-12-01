@@ -76,6 +76,19 @@ Use a search engine that supports geographic queries alongside text: places are 
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **The ratio furthest from one.** Peak traffic is 50,000 searches a second while place and hours changes are only a few a second: roughly ten thousand reads for every write. That says *build the read shape ahead of time, copy it widely and cache the common questions* ([finding the design](../../design/finding-the-design.md)).
+- **The words "near a point".** "Near" is not one-dimensional. Giving small areas IDs turns it into lookup by cell; including neighbouring cells handles edges, and a hierarchy lets the search widen in the countryside without fetching thousands of city-centre places.
+- **The slow thing someone waits for.** The whole spatial lookup, text match, filtering and ranking must finish within 200 milliseconds. Sorting every place in a latitude-longitude box on every request spends that budget before the best 20 are known, so the index must first produce a small local candidate set.
+- **What's allowed to be rough.** Places change slowly and ratings change daily. Copies and cached candidate sets may lag, while "open now", which changes by the minute, stays a cheap request-time check.
+
+**File it as:** *"near me"* means cells and their neighbours; *density varies sharply* means hierarchical cells that widen or narrow; *reads vastly outnumber slow changes* means many copies and cached candidates.
+
+</details>
+
 ## What breaks at ten times the size
 
 - **Hot cells.** The busiest few square kilometres need their own partitions and many more copies than the average.

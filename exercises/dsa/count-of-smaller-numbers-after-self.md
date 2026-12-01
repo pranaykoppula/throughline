@@ -280,6 +280,20 @@ impl Solution {
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **What the size said.** Up to 100,000 numbers makes checking every later number about ten billion comparisons. The answer has to be around *n* log *n*, the cost of sorting, rather than *n*² ([finding the idea](../../dsa/finding-the-idea.md)).
+- **The clue in the wording.** "How many numbers to the right are smaller" describes pairs whose positions and values disagree. Sorting would put the smaller value first; the count asks how many such values cross each original position.
+- **The waste in the slow answer.** Each left-hand number scans the same suffix again. Keeping a sorted suffix removes the comparisons, but inserting into an array shifts that suffix repeatedly, so the quadratic work remains.
+- **What you'd need to know.** If the left and right halves were already solved and sorted, you'd only need, for each left value, how many right values come before it. A merge answers all of those in one pass, and remembering original positions sends each count back to the right place.
+- **By hand.** Split `5 2 | 6 1`. When the sorted halves merge, 1 crosses both left values, while 2 crosses 5 inside the left half. Those crossings are exactly the missing counts.
+
+**File it as:** count later items that cross earlier ones under sorting, so count the crossings while merging sorted halves.
+
+</details>
+
 ## Where people slip
 
 - **Sorting the values and losing their positions.** The counts belong to positions; sort indices by value.

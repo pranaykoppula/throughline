@@ -77,6 +77,19 @@ This is the same choice Maya faced on [page 8](../../08-too-many-users-too-much-
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **The ratio furthest from one.** Eighty million feed opens a day for 2 million posts is about forty reads per post, so doing the repeated work before each read is attractive. But the biggest account has 20 million followers against about 200 for a typical account, a hundred thousand to one. That extreme says *don't make the biggest account take the ordinary write path* ([finding the design](../../design/finding-the-design.md)): push ordinary posts, pull the few enormous ones.
+- **The sentence that can't bend.** "Blocked accounts' posts never appear." Copies of whole posts made at write time would make blocks and deletions fan out again. Store IDs, then apply the current block and deletion rules when the feed is read.
+- **The slow thing someone waits for.** A fan waits for the feed, not for 200 sources to be fetched and merged. Build most of it before they ask; let the write-side fan-out happen in the background because a new post may take a few seconds to appear.
+- **What's allowed to be rough.** A post may arrive a few seconds late. That permits asynchronous fan-out and cached lists for the largest accounts, while the read itself stays under a second.
+
+**File it as:** *many more reads than writes* means precompute the read; *one key a hundred thousand times the typical one* means give the outlier a different path; *current rules must apply to old items* means store references and filter on read.
+
+</details>
+
 ## What breaks at ten times the size
 
 - **Memory.** Stored feeds for 8 million active fans at a few hundred eight-byte IDs each are tens of gigabytes; at ten times, hundreds, spread across a cluster.
@@ -92,6 +105,6 @@ This is the same choice Maya faced on [page 8](../../08-too-many-users-too-much-
 
 ## Related
 
-- The other case in this category: a live leaderboard for a global game (coming in a later batch).
+- The other case in this category: [who's in the top hundred](live-leaderboard.md), a live leaderboard for a global game.
 - Design pages: [back-of-the-envelope estimates](../../design/estimates.md), [asynchronous work and message queues](../../design/async-work.md).
 - Other pages: [8, Too many users, too much data](../../08-too-many-users-too-much-data.md), [caching](../../performance/caching.md), [partitioning](../../data/partitioning.md), [growth](../../dsa/growth.md), [heaps](../../dsa/heaps.md), [access patterns](../../data/access-patterns.md).

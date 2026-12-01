@@ -218,6 +218,20 @@ impl Solution {
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **What the size said.** Up to 10,000 courses rules out subsets, and a table over every course and every possible day can approach a hundred million entries. Sorting plus logarithmic updates is the safer target ([finding the idea](../../dsa/finding-the-idea.md)).
+- **The clue in the wording.** Every course has a deadline, and the goal is the number completed rather than their value. Deadline order is the first order to test: for any chosen set, doing earlier deadlines first gives it its best chance to fit.
+- **The waste in the slow answer.** Subset search keeps reconsidering which earlier courses to retain. The day-by-day table records many finishing times when, for a fixed number of courses, only the earliest finishing time leaves the most room later.
+- **What you'd need to know.** When the courses kept so far run late, you'd want to remove the one that frees the most time without reducing the count more than necessary. That is the longest duration. A max-heap keeps that repair available while courses arrive in deadline order.
+- **By hand.** Add the example courses by deadline. When `[1000, 1250]` makes the total too large, compare the durations already kept: dropping the longest produces the earliest finish for the same count, which can only help the later deadlines.
+
+**File it as:** choices arrive by deadline and a chosen set becomes too large, so undo its most expensive member with a max-heap.
+
+</details>
+
 ## Where people slip
 
 - **Skipping a course that doesn't fit.** The new course might be short; dropping a longer earlier course could make room for it. Add first, then drop the longest.

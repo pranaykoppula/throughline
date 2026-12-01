@@ -182,6 +182,20 @@ impl Solution {
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **What the size said.** The strings can each be up to 1,000 characters. Trying keep-or-skip choices is exponential, while a million pairs of positions fits comfortably and points to a two-dimensional table ([finding the idea](../../dsa/finding-the-idea.md)).
+- **The clue in the wording.** "Number of ways" and "keeping order" suggest counting smaller versions of the same question: ways to make a prefix of *t* from a prefix of *s*.
+- **The waste in the slow answer.** Different choices of kept positions arrive at the same point in both strings, then recount every continuation from there. The route differs, but the remaining counting question does not.
+- **What you'd need to know.** After reading another character of *s*, you'd want the number of ways already known for every prefix of *t*. If the character matches the end of one prefix, every way to make the shorter prefix extends it. Updating from right to left keeps the new character from being used twice.
+- **By hand.** Read `rabbbit` one letter at a time and keep counts under the prefixes of `rabbit`. At each b, the count for `rab` feeds `rabb`, and `rabb` feeds the next prefix only from its old value. The repeated alignments become additions rather than separate walks.
+
+**File it as:** many keep-or-skip routes reach the same pair of prefixes, so count each prefix pair once and extend matching prefixes.
+
+</details>
+
 ## Where people slip
 
 - **Updating left to right with one row.** It reuses a character of *s* within a single way; go right to left, or keep two rows.

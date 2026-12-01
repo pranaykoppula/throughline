@@ -77,6 +77,19 @@ Use the general search engine the shop already runs for full searches, with an i
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **The ratio furthest from one.** Ten million searches at six keystrokes each means 60 million suggestion reads a day for 10 million completed searches, about six reads for every event that changes popularity. More importantly, a short prefix can match hundreds of thousands of phrases to return only ten. Many identical reads over slowly changing answers says *precompute the ten answers for each prefix and copy them close to readers* ([finding the design](../../design/finding-the-design.md)).
+- **The sentence that can't bend.** "Never suggest something offensive, or a product that's been withdrawn." Hour-old popularity is acceptable; hour-old removals are not. That separates the slowly rebuilt answer from a small urgent block list checked when serving.
+- **The slow thing someone waits for.** The customer allows about 100 milliseconds including the network. There is no time to search and sort hundreds of thousands of matches after each letter, so the request path can only walk to an answer that is already sorted.
+- **What's allowed to be rough.** Popularity may lag by an hour. That permission moves counting and ranking into a background batch, leaving serving read-only.
+
+**File it as:** *the same narrow question asked far more often than its answer changes* means precompute the answer; *one part must be fresh while ranking may lag* means rebuild the large view slowly and check a small override at read time.
+
+</details>
+
 ## What breaks at ten times the size
 
 - **More languages and shops.** One trie per language or region, each smaller, rather than one giant trie.

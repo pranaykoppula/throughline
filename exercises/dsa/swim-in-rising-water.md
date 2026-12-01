@@ -256,6 +256,20 @@ impl Solution {
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **What the size said.** The grid is at most 50 × 50, so even trying every level and walking the grid is only a few million visits; size does not force the cleverest answer. Binary search over the level is already comfortably fast. The one-walk answer comes from recognising the route cost ([finding the idea](../../dsa/finding-the-idea.md)).
+- **The clue in the wording.** You want the earliest water level at which a route exists. A route is judged by its highest square, so this is a shortest-route question with "largest height so far" in place of "distance travelled".
+- **The waste in the slow answer.** Each new water level walks again through squares proved reachable at lower levels. Binary search repeats fewer walks, but still throws away the reached area after every yes-or-no check.
+- **What you'd need to know.** Keep the boundary of the area reached so far, ordered by the water level each boundary square would require. Taking the lowest requirement next grows reachability in the only order that can produce an earlier route. A min-heap supplies that next square, and reaching a neighbour costs the higher of its height and the route's level so far.
+- **Change the question.** Instead of "is the farm reachable at level *t*?", ask "which unreached square becomes reachable next?" The first time that ordered expansion takes the farm, its level is the answer.
+
+**File it as:** a path whose cost is its worst step, so run Dijkstra with maximum in place of addition.
+
+</details>
+
 ## Where people slip
 
 - **Forgetting the depot's own height.** The boat can't start until its own square is covered, so the first key is `grid[0][0]`, not 0.

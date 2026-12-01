@@ -78,6 +78,19 @@ Players are split across many partitions by player ID, each with its own sorted 
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **The ratio furthest from one.** Rank checks happen about ten times as often as score updates: about 500,000 checks against 50,000 updates a second in the final hour. That says *keep one ordered structure updated, then serve reads from copies and cache the answer everyone shares* ([finding the design](../../design/finding-the-design.md)).
+- **The sentence that can't bend.** The top hundred and the final prize ranking must be exact. Keep an exact path for the top and award prizes from the durable record, even if other answers come from replicas or summaries.
+- **The slow thing someone waits for.** A player in the middle cannot wait while the database counts 15 million entries above them. Counts stored in the ordered structure turn rank into a logarithmic lookup; after partitioning, a merged histogram avoids asking every partition on every ordinary rank check.
+- **What's allowed to be rough.** Most personal ranks can be "about 1,400,000th, top 5%". That permission is what lets score updates split across partitions without making every rank read gather an exact count from all of them.
+
+**File it as:** *many reads of one shared answer* means compute once and cache; *an exact edge but a rough middle* means keep the edge exact and summarise the rest; *rank must be fast* means store subtree counts rather than count from the top.
+
+</details>
+
 ## What breaks at ten times the size
 
 - **The single primary.** At 500,000 updates a second, Design A's one writer can't keep up; that's the point to move to Design B.

@@ -352,6 +352,20 @@ impl Solution {
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **What the size said.** The grid has at most 12 × 12 squares, but the list can contain up to 30,000 words. Searching the grid separately for every word repeats far too much work; the large dimension is the dictionary ([finding the idea](../../dsa/finding-the-idea.md)).
+- **The clue in the wording.** It is the same grid against many words. Whenever many searches ask about strings that begin alike, their shared prefixes are the part to do once.
+- **The waste in the slow answer.** Searching for `oath`, `oat` and `oaths` separately traces the same `o-a-t` paths three times. It also keeps walking after a path has spelt letters that begin no word in the list.
+- **What you'd need to know.** At each square, you'd want to know whether the path so far is a prefix of any wanted word, and which letters could come next. A trie keeps exactly that knowledge. Walking the board and trie together shares the search until the words split and stops the moment no branch continues.
+- **By hand.** On the example grid, once `o-a` has been traced, the useful question is not which word you started looking for. It is which dictionary words still begin `oa`. That is one trie node.
+
+**File it as:** many words are searched against the same place and share beginnings, so search once while walking their trie.
+
+</details>
+
 ## Where people slip
 
 - **Reporting a word twice.** A word can be traced in more than one place; remove its mark once it's found.

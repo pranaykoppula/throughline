@@ -266,6 +266,20 @@ impl Solution {
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **What the size said.** Up to 50,000 numbers makes all roughly 1.25 billion pairs too many. Sorting-scale work, *n* log *n*, is the likely target ([finding the idea](../../dsa/finding-the-idea.md)).
+- **The clue in the wording.** The problem explicitly asks for pairs *i* < *j* satisfying an order test on their values. That is the shape where splitting by position and sorting each side can make the crossing pairs countable.
+- **The waste in the slow answer.** For every earlier number, the pairwise scan asks the same threshold question of the same later numbers. Once those later values are sorted, they form one prefix below half the earlier value.
+- **What you'd need to know.** With both halves sorted, you'd want to know where that prefix ends for each left value. As the left values grow, the boundary can only move forwards, so one pointer counts every crossing pair in a pass. A separate ordinary merge restores the sorted order needed above.
+- **By hand.** In sorted halves, mark the right values below half the smallest left value, then move to the next left value. The mark never moves backwards. That is the reusable work the pairwise scan missed.
+
+**File it as:** count ordered pairs whose threshold grows with the left value, so sort halves and sweep their crossing pairs with one moving boundary.
+
+</details>
+
 ## Where people slip
 
 - **Counting inside the merge.** The merge's comparison isn't the pair test; count in a separate pass first.

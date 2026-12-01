@@ -242,6 +242,20 @@ impl Solution {
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **What the size said.** Up to 100,000 numbers makes trying every start roughly ten billion work in the worst case. The answer needs one pass or close to it ([finding the idea](../../dsa/finding-the-idea.md)).
+- **The clue in the wording.** "Shortest run" suggests a window, but "some of them negative" is a warning that ordinary two pointers have lost the rule they rely on: extending no longer always raises the sum, and shrinking no longer always lowers it.
+- **The waste in the slow answer.** For every end point, the slow answer re-adds the same stretches to compare possible starts. Running totals make every run total one subtraction, but comparing every earlier start is still quadratic.
+- **What you'd need to know.** For each running total, you need the latest earlier point low enough to leave a difference of at least *k*. An earlier point with a total no lower than a later point is worse in both ways: it gives a no-larger sum and a longer run. Drop such points from the back. Once the front works, use it and drop it, because every later end would only make its run longer.
+- **By hand.** For `2 −1 2`, the running totals are `0 2 1 3`. When 1 arrives, the earlier 2 is useless: starting after 1 is later and leaves more sum. The useful starts therefore stay ordered by both position and total.
+
+**File it as:** negative values break a sliding sum, but prefix starts can dominate one another, so keep the undominated starts in an increasing deque.
+
+</details>
+
 ## Where people slip
 
 - **Using two pointers.** It works only when every number is positive; the negative days are the whole difficulty.

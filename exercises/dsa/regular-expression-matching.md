@@ -199,6 +199,20 @@ impl Solution {
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **What the size said.** The text and pattern are each at most 20 characters. That is small enough for a table over every pair of positions, but not for trying every way several stars can divide the text ([finding the idea](../../dsa/finding-the-idea.md)).
+- **The clue in the wording.** "Matches the whole string" means progress is completely described by two positions: where you are in the text and where you are in the pattern. A `*` creates choices, but it does not add any other history you need to remember.
+- **The waste in the slow answer.** Backtracking reaches the same pair of positions by many routes. On the long run of a's, it keeps rediscovering that the same remaining text does not match the same remaining pattern.
+- **What you'd need to know.** Before following another choice, you'd want to know whether that pair of positions has already succeeded or failed. There are only about 21 × 21 such questions. Answer each once, and a star becomes two ordinary moves: skip its pair, or consume one matching character and stay.
+- **By hand.** Trace `aab` against `c*a*b`. After skipping `c*`, both taking an `a` and deciding whether to take another lead back to questions named only by the two positions. The route no longer matters once those positions are known.
+
+**File it as:** choices keep returning to the same pair of positions, so make those positions the states of a table.
+
+</details>
+
 ## Where people slip
 
 - **Matching only part of the text.** The pattern must cover all of it; `can[m][n]` is the only empty-text case that starts true.

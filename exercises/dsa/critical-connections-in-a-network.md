@@ -308,6 +308,20 @@ impl Solution {
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **What the size said.** Up to 100,000 servers and about as many connections makes removing each connection and walking again roughly ten billion work. Every server and connection can only be visited a constant number of times ([finding the idea](../../dsa/finding-the-idea.md)).
+- **The clue in the wording.** A connection is safe exactly when there is another route round it: it belongs to a cycle. During a depth-first walk, a cycle appears when something below a server can connect back to that server or an earlier ancestor.
+- **The waste in the slow answer.** The remove-and-check method rediscovers almost the same reachability for every cable. One walk already builds a tree of how the network was reached; what it lacks is one summary saying whether each subtree has a route back out.
+- **What you'd need to know.** Number servers when first reached. For each subtree, carry back the earliest number it can reach without using its parent connection. If that number is later than the parent's, the subtree has no other way back, so the parent connection is critical.
+- **By hand.** In the ring `0-1-2-0`, the walk below 1 can reach server 0 again, so neither ring edge is the only way back. Below server 3 there is no such return, which exposes `1-3`.
+
+**File it as:** find every edge with no route around it, so do one depth-first walk and carry each subtree's earliest return point upwards.
+
+</details>
+
 ## Where people slip
 
 - **Skipping the parent and calling it a loop.** The connection you came in on leads straight back to the parent; it isn't a second route. Skip it.

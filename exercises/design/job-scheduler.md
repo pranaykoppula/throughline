@@ -78,6 +78,19 @@ Keep tasks in a database table indexed by due time. Many workers repeatedly clai
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **The ratio furthest from one.** Five thousand tasks fall due each second on average, but more than 500,000 can fall due in the first second after midnight: a peak over one hundred times the average. A human-made burst that large says *put a queue in front of execution and spread flexible recurring work away from the boundary* ([finding the design](../../design/finding-the-design.md)).
+- **The sentence that can't bend.** "At least once, and almost never twice." A machine can die after handing work off but before recording completion, so retry is unavoidable. Give each due occurrence a stable execution ID so the receiver can make that repeat harmless.
+- **The owner that may wake up late.** Each schedule partition needs one active owner, but a paused old owner can wake after a replacement takes over. A lease chooses the current owner; an increasing fencing number lets storage reject the old one.
+- **The slow thing someone waits for.** The scheduler must notice due work within seconds, but it does not need to perform that work itself. Keeping only the next hour in a heap finds the next due task without scanning 50 million rows, then a queue hands execution to workers.
+
+**File it as:** *peak is a hundred times average at a human-chosen boundary* means queue and spread flexible work; *at least once but almost never twice* means stable execution identities; *an old owner may resume* means leases with fencing.
+
+</details>
+
 ## What breaks at ten times the size
 
 - **Rebalancing.** Adding scheduler machines moves partitions; the hand-over must keep fencing, or a task runs twice during the move.

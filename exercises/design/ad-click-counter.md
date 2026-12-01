@@ -76,6 +76,19 @@ A single stream processor keeps exact state: it stores every click ID it has see
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **The hot key.** One advertiser gets a fifth of the 50,000-click peak, about 10,000 clicks a second into one campaign's counters. The average rate is only about 17,000 a second, so adding machines without splitting that key leaves the bottleneck in place ([finding the design](../../design/finding-the-design.md)).
+- **The sentence that can't bend.** Invoices are exact, explainable click by click, and exclude fraud found later. A mutable total cannot meet that sentence. Keep the click events, give each one an ID so retries are harmless, and derive the invoice from the record.
+- **The slow thing someone waits for.** Fraud can be discovered three days later. The exact answer therefore cannot be final when the dashboard updates; preserve the raw clicks and rerun the affected day's batch when the late fact arrives.
+- **What's allowed to be rough.** The dashboard may be about a minute late and 1% wrong. That permits a fast stream with bounded deduplication state, while the slower exact batch owns the money.
+
+**File it as:** *one key owns a large share of a flood* means split and recombine that key; *exact and explainable later* means retain events and derive totals; *fast may be rough but money may not* means separate the live view from the final calculation.
+
+</details>
+
 ## What breaks at ten times the size
 
 - **Deduplication state.** Exact deduplication over a long window grows with traffic. In the stream, a [Bloom filter](../../dsa/bloom-filters.md) can stand in, accepting that it will sometimes drop a real click; in the batch, where money is involved, deduplicate exactly.
@@ -92,6 +105,6 @@ A single stream processor keeps exact state: it stores every click ID it has see
 
 ## Related
 
-- The other case in this category: a metrics and monitoring system (coming in a later batch).
+- The other case in this category: [a million numbers a second](metrics-monitoring.md), metrics and monitoring.
 - Design pages: [batch or stream](../../design/batch-or-stream.md), [idempotency](../../design/idempotency.md), [back-of-the-envelope estimates](../../design/estimates.md).
 - Other pages: [exact or approximate](../../dsa/exact-or-approximate.md), [Bloom filters](../../dsa/bloom-filters.md), [partitioning](../../data/partitioning.md), [append-only logs](../../dsa/append-only-logs.md).

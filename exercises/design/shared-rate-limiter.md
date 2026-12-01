@@ -76,6 +76,19 @@ There's no central store. Each server enforces the customer's limit divided by t
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **The ratio furthest from one.** One customer makes 10,000 of the 50,000 requests a second. The other 199,999 customers average about one request every five seconds each, so the largest is roughly fifty thousand times the typical remainder. One shared counter cannot make that skew disappear: split the hot customer's bucket, while keeping ordinary customers simple ([finding the design](../../design/finding-the-design.md)).
+- **The sentence that can't bend.** "If the limiting system fails, the API should keep serving." The limiter is protection, not the product. A short timeout and a bounded local fallback follow directly; failing closed would preserve the limit by breaking the stronger requirement.
+- **The slow thing someone waits for.** Every API request would wait for the central counter. At 50,000 requests a second that is 50,000 extra round trips, so servers should reserve small batches of allowance and spend most tokens locally.
+- **What's allowed to be rough.** A customer receiving 103 requests instead of 100 is acceptable; receiving 4,000 because forty servers each enforce 100 is not. That tolerance pays for local batches, per-server fallback and brief fail-open behaviour.
+
+**File it as:** *one limit shared by many servers* means shared ownership or bounded local shares; *one key is tens of thousands of times hotter than typical* means split that key; *availability matters more than exact enforcement* means time out and fail open within a bound.
+
+</details>
+
 ## What breaks at ten times the size
 
 - **More servers in more regions.** A global limit across continents can't afford a round trip to one store; give each region a share of each customer's limit and rebalance slowly.

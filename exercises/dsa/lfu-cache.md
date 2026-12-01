@@ -425,6 +425,19 @@ impl LFUCache {
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **What the size said.** LeetCode allows up to 200,000 operations, but the stronger message is explicit: both operations must be constant time on average. No scan or logarithmic repair can hide inside an eviction ([finding the idea](../../dsa/finding-the-idea.md)).
+- **The clue in the wording.** Eviction asks two ordered questions in sequence: the smallest use count, then the oldest key within that count. A `get` must also find its key immediately.
+- **The waste in the slow answer.** A hash table finds the key but rescans the cache to evict. A heap finds the eviction candidate but has to reorder a key on every use. Each structure makes one question cheap by leaving another expensive.
+- **What you'd need to know.** You'd need the key's record, the oldest key in each count, and the smallest occupied count, all already available. A hash table finds records, an ordered linked list per count handles age and movement, and one `fewest` number names the list to evict from. A use only moves a key from count *n* to *n* + 1, so every repair is local.
+
+**File it as:** one operation needs lookup, grouping and order at once, so give each question its own structure and keep them in step.
+
+</details>
+
 ## Where people slip
 
 - **Forgetting that `put` on an existing key is a use.** It updates the value and moves the key up a count.

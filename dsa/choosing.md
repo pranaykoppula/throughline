@@ -50,6 +50,7 @@ Structures hold data; these are the main ways of working out an answer from it.
 
 - **Your language already has most of these,** tuned and tested for decades. The skill is choosing between them, not writing them.
 - **Real systems combine them.** A database is a B-tree or an LSM tree, with hash tables, Bloom filters, heaps and queues inside it.
+- **Nobody tells you the question.** Seeing which question a problem is really asking is its own skill, with its own guide: [how was I supposed to think of that?](finding-the-idea.md)
 - **The question changes.** The structure that fitted the first question can be wrong for the next one, as Walter found when someone asked about hospitals ([page 4](../04-data-outlives-programs.md)).
 
 ## Resources
