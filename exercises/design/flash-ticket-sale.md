@@ -82,6 +82,19 @@ Fans don't pick seats. Each admitted buyer asks for a number of tickets in a pri
 - **Bots.** At this demand, automated buyers are most of the traffic; the waiting room needs checks that make each place in the queue cost something.
 - **Payment providers.** A hundred payments a second may hit the provider's own limits; holds must be long enough to cover slow payments, and timeouts short enough to keep seats moving ([timeouts](../../design/timeouts.md)).
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **The ratio furthest from one.** Two million people for 60,000 seats, more than thirty to one, all in a minute, and about 400,000 map reads a second against perhaps 100 sales. Demand far beyond supply says *put a line in front* ([finding the design](../../design/finding-the-design.md)); reads thousands of times the writes says *serve the reads from somewhere else*.
+- **The sentence that can't bend.** "Never sell the same seat twice." An invariant across buyers acting at the same moment, so taking a seat has to be one conditional write at one owner. The tempting design's check followed by a separate write is the exact shape that breaks it.
+- **The slow thing someone waits for.** Payment: slow, and sometimes fails. A seat held during it needs an expiry, and an order that spans a hold, a payment and a ticket needs a way back from each step, which is a saga.
+- **What's allowed to be rough.** The seat map. A seat shown free that's just been taken costs one apology, because the pick itself is exact.
+
+**File it as:** *demand far beyond supply in a burst* means a waiting line admitting at the serving rate; *never twice* means one conditional write at one owner; *held while something slow happens* means a hold with an expiry.
+
+</details>
+
 ## Where people slip
 
 - **Check, then write.** Two buyers pass the check at once. Make taking a seat one conditional operation.

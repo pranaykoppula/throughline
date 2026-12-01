@@ -41,6 +41,7 @@ Each step has something to write down. A design that's only drawn, never written
 - **There's usually more than one good design.** The choice is which cost you'd rather pay, and who pays it ([motifs](../motifs.md#costs-move-they-dont-disappear)).
 - **The numbers will change.** Write down the ones you assumed, so you can tell when the design has been outgrown.
 - **Interviews test this method,** under time pressure and with invented numbers. The habit is worth more than the performance: the same steps, slower, on a real system.
+- **When a finished design looks obvious and you can't see how anyone got there,** [how was I supposed to think of that design?](finding-the-design.md) shows which numbers and sentences forced it.
 - **When a solution arrives before its problem,** the questions in [pushback](../pushback.md) are a good brake.
 
 ## Resources

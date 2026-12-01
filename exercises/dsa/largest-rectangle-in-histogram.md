@@ -216,6 +216,20 @@ impl Solution {
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **What the size said.** Up to 100,000 bars. Every pair of edges is ten billion, so the answer has to be close to one pass ([finding the idea](../../dsa/finding-the-idea.md)).
+- **The clue in the wording.** "The largest rectangle that fits." A rectangle can't rise above its shortest bar, so every best rectangle has the height of some bar. That turns one question about rectangles into one question per bar: how far can this bar's height stretch?
+- **The waste in the slow answer.** For each bar, walk outwards until a shorter one blocks it. The walks pass over the same bars again and again, and most of the bars they pass can't be the blocker.
+- **What you'd need to know.** Walking left to right, which earlier bars could still be the first shorter bar for something to come? Only those with nothing shorter after them, so they rise from left to right. A new bar hides every taller one before it for good. Keeping a rising run while dropping whatever a newcomer hides is a stack, and the moment a bar is dropped is the moment its right edge is known.
+- **By hand.** On `2 1 5 6 2 3`, you stop thinking about the 5 and the 6 when the second 2 arrives. That's the pop.
+
+**File it as:** for each item, *the nearest smaller (or larger) one on each side*, so keep a stack of the items still waiting, in order.
+
+</details>
+
 ## Where people slip
 
 - **Forgetting the bars left on the stack at the end.** The zero-height bar at the end flushes them; without it, rising streets lose their best answer.

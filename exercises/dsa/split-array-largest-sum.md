@@ -245,6 +245,19 @@ impl Solution {
 
 </details>
 
+## How you could have found it
+
+<details markdown="1"><summary>Retrace the steps</summary>
+
+- **What the size said.** Not much, honestly. LeetCode allows up to 1,000 chapters and 50 translators, so the table that takes *n*² × *k* steps, about 50 million, passes. The faster idea is a bonus here; the size would force it with a hundred thousand chapters.
+- **The clue in the wording.** "Make the largest as small as possible." Minimise the maximum, or maximise the minimum, is the phrase that should make you ask whether checking a proposed answer is easier than finding the best one ([finding the idea](../../dsa/finding-the-idea.md)).
+- **The waste in the slow answer.** The table tries every position for every cut. But once you know the limit, there's only one sensible place for each cut: as late as the limit allows. Most of the table is spent on cuts nobody would make.
+- **What you'd need to know.** If someone told you the answer, could you check it? Yes, in one pass, by filling each translator in turn. When checking is that much easier than finding, and a limit that works means every bigger limit works too, the answers that work form a range, and halving finds its start.
+
+**File it as:** *minimise the maximum*, and checking a proposed answer is easy, so binary-search the answer with a greedy check.
+
+</details>
+
 ## Where people slip
 
 - **Searching the wrong range.** The lower bound must be the largest single number, not 0 or 1, or the check fails in confusing ways.
